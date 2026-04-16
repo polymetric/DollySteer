@@ -26,6 +26,14 @@ void setup() {
 void draw() {
   background(0);
   
+  noStroke();
+  // crab
+  fill(255, 0, 0);
+  rect(0, 0, width, e1.y);
+  // roundie
+  fill(0, 127, 0);
+  rect(0, e1.y, width, dollyLength);
+  
   targetX = map(mouseX, 0, width, -1, 1); //convert from screen space (0, width) to view space (-1, 1)
   if (mouseY > e1.y && mouseY < e2.y) {
     mode = Mode.ROUNDIE;
@@ -47,24 +55,31 @@ void draw() {
   //targetX = .05/targetX;
   println(targetX);
   targetX = map(targetX, -1, 1, 0, width);
+  fill(255);
+  textSize(64);
+  textAlign(CENTER);
   switch (mode) {
   case ROUNDIE:
     targetY = height/2;
+    text("ROUNDIE", width/2, height/8);
     break;
   case FRONT:
     targetY = e2.y;
+    text("FRONT", width/2, height/8);
     break;
   case REAR:
     targetY = e1.y;
+    text("REAR", width/2, height/8);
     break;
   case CRAB:
     targetX = mouseX;
     targetY = height/2;
+    text("CRAB", width/2, height/8);
     break;
   }
-  point(targetX, targetY);
   stroke(255);
   strokeWeight(10);
+  point(targetX, targetY);
   
   e1.update(mouseX, mouseY);
   e2.update(mouseX, mouseY);
